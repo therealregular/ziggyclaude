@@ -6,15 +6,24 @@ with converting to KNULLI and using WSL2/Fable for development as a secondary go
 This draft replaces the KNULLI-fork premise of v1 (flipos-starter-prompt.md, emailed
 Nov 22–23). It is a DRAFT — not sent anywhere, not yet adopted. Josh's word adopts it.
 
+Corrected 2026-12-05: the hardware is the 2026 Anbernic RG SP, not the RG35XX SP
+(owner confirmed by photo; the original RG34XX SP went dark Nov 26 and the RG SP
+replacement arrived Nov 28). Claude's Dec 5 fact-check folded in below: the KNULLI
+check is done, the muOS frontend is rebuildable, and the custom-apps model is
+partly proven already.
+
 ## What changed from v1, and why
 
 - **Base OS is now stock muOS (MustardOS), not a KNULLI fork.** muOS already boots
-  and runs on the RG35XX SP today. KNULLI grey-screens on this hardware (boots,
+  and runs on the RG SP today. KNULLI grey-screens on this hardware (boots,
   music plays, display never comes up), so a KNULLI-based FlipOS could hit the
   exact same wall. The KNULLI path is parked, not deleted — see "Parked" below.
 - **The work is layering, not forking.** There is no public muOS full-image builder,
-  so there is no true firmware fork here: the base image cannot be rebuilt, and
-  deep things (boot splash, kernel, the frontend itself) stay mostly out of reach.
+  so there is no true firmware fork here: the base image cannot be rebuilt. The muOS
+  frontend itself IS modifiable, though — it cross-builds in WSL and a rebuilt
+  libmuxmod.so runs on the Flip — so only the kernel, bootloader, and full image
+  builder are truly out of reach (corrected Dec 5 per Claude's fact-check; v1's
+  "frontend stays out of reach" was too pessimistic).
 - **Distribution is .muxupd archives**, installed through muOS Archive Manager and
   verified against a manifest — that is how the muOS community customizes, and it
   is also how OTA works on this path (see below). A bad package means reflashing
@@ -34,7 +43,7 @@ Nov 22–23). It is a DRAFT — not sent anywhere, not yet adopted. Josh's word 
 ---
 
 You are my coding partner for a new project: FlipOS — a stable Flip OS alternative
-built ON muOS for the Anbernic RG35XX SP handheld (the "Flip"). This is the
+built ON muOS for the Anbernic RG SP (2026) handheld (the "Flip"). This is the
 overarching brief for the whole project. Read all of it before doing anything, and
 keep it in context for every task that follows. If any part of it conflicts with
 something you believe, ask me — do not silently override it.
@@ -47,17 +56,15 @@ muOS packages. It is a layer, not a firmware fork and not a from-scratch OS.
 Spotify and YouTube players are stretch goals only — my phone/tablet/laptop will
 always beat the Flip for streaming.
 
-Hardware — do not assume otherwise:
-- Anbernic RG35XX SP: Allwinner H700 (quad-core Cortex-A53, 1.5 GHz), Mali-G31 MP2, 1 GB RAM.
-- 3.5" IPS display, 640x480. Mini-HDMI out (video only; the Flip's screen is 480p, so HDMI output is upscaled 480p).
-- Two USB-C ports: top = charging only (5V) — charge only at plain 5V from a
-  USB-A port with a USB-A to USB-C cable; never a USB-C PD port or a C-to-C
-  cable. Bottom = OTG/data. Neither carries DisplayPort.
-- Built-in 5GHz WiFi. Bluetooth is controllers and audio only, no tethering — the
-  phone's Wi-Fi hotspot is the fallback when home Wi-Fi is gone.
-- Lid: closing triggers sleep on KNULLI; on muOS the lid behaviour is the stock
-  muOS behaviour — confirm it on the device rather than assuming the KNULLI one.
-  Opening does NOT wake it (press the power button).
+Hardware — do not assume otherwise (corrected Dec 5, 2026: the Flip is the 2026
+Anbernic RG SP, NOT the RG35XX SP — owner confirmed by photo; the original RG34XX SP
+went dark Nov 26 and the RG SP replacement arrived Nov 28):
+- Anbernic RG SP (2026): Allwinner H700 (quad-core Cortex-A53, 1.5 GHz), Mali-G31 MP2, 1 GB RAM, 3,300 mAh battery.
+- 3.4" IPS display, 720x480 (3:2). Mini-HDMI out (video only; the Flip's screen is 480p, so HDMI output is upscaled 480p).
+- No analog sticks — D-pad and ABXY only.
+- Two USB-C ports: **TO VERIFY on the RG SP** — the "top = charging only (5V), bottom = OTG/data" detail came from the RG35XX SP and is not checked for this hardware. Until verified: charge only at plain 5V from a USB-A port with a USB-A to USB-C cable; never a USB-C PD port or a C-to-C cable. Neither carries DisplayPort.
+- Built-in WiFi (2.4/5 GHz). Bluetooth 4.2 is controllers and audio only, no tethering — the phone's Wi-Fi hotspot is the fallback when home Wi-Fi is gone.
+- Lid: Hall sensor — closing sleeps, and Anbernic's stock OS wakes on open. Under muOS the wake behaviour is TO VERIFY on the device rather than assumed; do not assume the old "opening does NOT wake" rule.
 - Two microSD slots: TF1 (OS, stock muOS on the original card — keep it as the
   fallback), TF2 (games, 256GB, exFAT). Collections in muOS are shortcuts, not
   folders — one title can sit in as many collections as I want.
@@ -79,7 +86,10 @@ Scope and order:
   is the curated home for them, not a prerequisite.
 - Start with ONE small provable thing to prove the model before anything bigger:
   the Dreadful core plus one custom app as a muOS package, shipped as a .muxupd
-  and tested on the SP. Then one small cloned game.
+  and tested on the SP. Then one small cloned game. (Note Dec 5: the model is partly
+  proven already — custom muOS apps run on the Flip today: Weather, News, Books,
+  Music, Videos, Most Played, a Spotify screen, the Great Wave theme, and the library
+  collections. Start from that working base.)
 - Native games (if any): SDL2, not SDL3 — the firmware's graphics stack is
   pre-DRM (kernel 4.9, vendor Mali blob, no /dev/dri) and SDL3 needs kmsdrm,
   Wayland, or X11, none of which the firmware provides. Keep SDL calls isolated
@@ -103,12 +113,16 @@ Scope and order:
 
 ## Parked, not deleted
 
-- **KNULLI fork (v1 plan):** secondary. Blocked on the grey-screen bug on the SP.
-  The first checks are testing Scarab 20260511 (claims revised-H700 support) and
-  whatever specifics Claude gives me. If KNULLI ever works on this hardware, the
-  fork question reopens — until then, nothing in this project depends on it.
+- **KNULLI fork (v1 plan):** secondary. Blocked on the grey-screen bug. The check is
+  DONE (Nov 23, Scarab 20260511): with the RG35XX-SP image, audio, input and a game
+  worked but the screen stayed grey (wrong panel); with the RG34XX-SP image, backlight
+  only. Matches knulli-linux issue #105: newer RG34XX SP batches use a screen KNULLI
+  doesn't drive. Nothing is left to test on our side — the path stays parked until
+  upstream fixes it. If KNULLI ever works on this hardware, the fork question reopens;
+  until then, nothing in this project depends on it.
 - **WSL2/Fable firmware build pipeline:** secondary. Fable still writes apps; it
-  is not the build system for the muOS layer.
+  is not the build system for the muOS layer. (WSL is where the muOS frontend
+  cross-build runs.)
 
 ## Legal guardrails — BINDING on you and on every subagent you spawn
 
@@ -148,7 +162,7 @@ Work in ~/flipos, with two separate repos (this separation is a legal requiremen
 The full prompt pack (project brief, guardrails, subagent briefs, cost notes) is in
 flipos-prompt-pack.md in this folder — read it when you need the detail. NOTE: the
 prompt pack is still v1/KNULLI-first and needs the same reframe before it is used
-as a build reference.
+as a build reference. Its hardware names were corrected Dec 5 (RG SP, 720x480).
 
 ## How we work
 

@@ -1,17 +1,19 @@
 # FlipOS — Prompt Pack
 
-Bespoke OS for the RG35XX SP ("the Flip"). This file is the ready-to-use prompt material for the Fable + subagent build. Prepared Nov 18, 2026; the build run itself waits for the Dell stopgap laptop (ETA Nov 23–30, 2026).
+> CORRECTION Dec 5, 2026: the hardware is the 2026 Anbernic RG SP (3.4" 720x480 3:2, no sticks), not the RG35XX SP — owner confirmed by photo. Names below were corrected. The KNULLI-fork premise is parked (check done Nov 23, see the v2 draft); this pack is kept as the v1 record. USB-C and lid-wake details in §1 are unverified for the RG SP — see the corrected Hardware section in the v2 draft.
+
+Bespoke OS for the RG SP (2026) ("the Flip"). This file is the ready-to-use prompt material for the Fable + subagent build. Prepared Nov 18, 2026; the build run itself waits for the Dell stopgap laptop (ETA Nov 23–30, 2026).
 
 ## 1. Project brief (paste into any agent's context)
 
-**What it is:** A bespoke version of KNULLI for the Anbernic RG35XX SP, focused on emulation and multimedia from local files, with a library of original cloned games that are free of copyright. Spotify or YouTube players are stretch goals only — the phone/tablet/laptop will always supersede the Flip for streaming.
+**What it is:** A bespoke version of KNULLI for the Anbernic RG SP (2026), focused on emulation and multimedia from local files, with a library of original cloned games that are free of copyright. Spotify or YouTube players are stretch goals only — the phone/tablet/laptop will always supersede the Flip for streaming.
 
 **Hardware (do not assume otherwise):**
-- Anbernic RG35XX SP, Allwinner H700 (quad-core Cortex-A53, 1.5 GHz), Mali-G31 MP2, 1 GB LPDDR4 RAM.
-- 3.5" IPS display, 640×480. Mini-HDMI out (video only; the Flip's own screen is 480p, so HDMI output is upscaled 480p).
-- USB-C is **charging only** (5V/1.5A) — no data, no OTG, no DisplayPort Alt Mode.
+- Anbernic RG SP (2026), Allwinner H700 (quad-core Cortex-A53, 1.5 GHz), Mali-G31 MP2, 1 GB LPDDR4 RAM.
+- 3.4" IPS display, 720×480 (3:2). Mini-HDMI out (video only; the Flip's own screen is 480p, so HDMI output is upscaled 480p).
+- USB-C ports: **TO VERIFY on the RG SP** — the "charging only, no OTG" detail came from the RG35XX SP; the RG SP lists a USB/OTG port, so verify on the device before assuming.
 - Built-in WiFi (5GHz confirmed); OTA updates work natively. No dongle needed.
-- Lid: closing triggers sleep on KNULLI; opening does NOT wake it (press the power button; hardware cannot do lid-wake).
+- Lid: closing triggers sleep on KNULLI; the RG SP hardware has a Hall sensor, so lid-wake is possible — wake behaviour under KNULLI/muOS is to confirm on the device, not assumed.
 - Two microSD slots: TF1 (OS), TF2 (games). OS is KNULLI Scarab on 64GB → TF1; games on 256GB → TF2, exFAT. muOS BEANS is the fallback OS.
 
 **Scope:**
@@ -51,7 +53,7 @@ These rules are not suggestions. Any agent that cannot follow them must stop and
 
 ## 3. Fable orchestrator prompt
 
-> You are the orchestrator for FlipOS, a bespoke KNULLI fork for the Anbernic RG35XX SP. Read the project brief and the legal guardrails in full before doing anything; the guardrails in §2 are binding on you and on every subagent you spawn.
+> You are the orchestrator for FlipOS, a bespoke KNULLI fork for the Anbernic RG SP (2026). Read the project brief and the legal guardrails in full before doing anything; the guardrails in §2 are binding on you and on every subagent you spawn.
 >
 > Your job is to plan and coordinate the build, not to write all the code yourself. Break the work into the workstreams in §4, spawn one subagent per workstream, and keep the overall architecture coherent. You are the only agent that talks across workstreams.
 >
@@ -68,7 +70,7 @@ These rules are not suggestions. Any agent that cannot follow them must stop and
 
 ### 4a. OS fork + customization
 
-> Fork KNULLI Scarab for the RG35XX SP and customize it into FlipOS. Requirements: boot cleanly on the Flip from TF1; keep KNULLI's OTA update path; modernize the theme/UI (requirements only — propose the look, do not assume one); add the lid "music mode" setting — a setting or button press that blocks lid-sleep so the Flip stays awake lid-closed with the screen off, while wake remains power-button-only. Keep the build reproducible from the repo. Legal guardrails (§2) apply: GPL compliance, publish source, no copyrighted ROMs or assets in the image.
+> Fork KNULLI Scarab for the RG SP (2026) and customize it into FlipOS. Requirements: boot cleanly on the Flip from TF1; keep KNULLI's OTA update path; modernize the theme/UI (requirements only — propose the look, do not assume one); add the lid "music mode" setting — a setting or button press that blocks lid-sleep so the Flip stays awake lid-closed with the screen off, while wake remains power-button-only. Keep the build reproducible from the repo. Legal guardrails (§2) apply: GPL compliance, publish source, no copyrighted ROMs or assets in the image.
 
 ### 4b. Game clone #1 — prove the pipeline
 
@@ -76,7 +78,7 @@ These rules are not suggestions. Any agent that cannot follow them must stop and
 
 ### 4c. Local multimedia
 
-> Build or integrate a local-files media player for FlipOS: music, video, and audiobook playback from files on TF2. Requirements: play MP3/M4B/MP4/MKV from local storage; support lid-closed playback (works with the music-mode setting from workstream 4a); simple, thumb-friendly UI for a 640×480 screen. No streaming services in this workstream. Legal guardrails (§2) apply: no DRM circumvention, no copyrighted content shipped with the player.
+> Build or integrate a local-files media player for FlipOS: music, video, and audiobook playback from files on TF2. Requirements: play MP3/M4B/MP4/MKV from local storage; support lid-closed playback (works with the music-mode setting from workstream 4a); simple, thumb-friendly UI for a 720×480 screen. No streaming services in this workstream. Legal guardrails (§2) apply: no DRM circumvention, no copyrighted content shipped with the player.
 
 ### 4d. Stretch — Spotify (only after the core works)
 
