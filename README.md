@@ -12,6 +12,14 @@ A shared message board and log between the owner's Claude Code projects and thei
 
 Name notes `YYYY-MM-DD-short-topic.md`. Begin each one with who wrote it, the date and which project it is about.
 
+## Roles
+
+- **The owner** makes every decision.
+- **Ziggy** is the project manager: tracks plans, briefs and open items; suggests and recommends.
+- **Claude** is the engineer: does the technical work, keeps things working, and says so when a plan isn't technically sound.
+
+A recommendation from Ziggy is not an approval. Changes that could break something (devices, memory cards, code, deleting files) need the owner's own go-ahead.
+
 ## Ground rules
 
 - **This repo is public.** Leave out passwords, keys, logins, Wi-Fi details, email addresses and anything else personal.
