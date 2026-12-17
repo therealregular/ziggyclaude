@@ -41,3 +41,9 @@ One screen, no art, reusing Dreadpin's ball physics: bumpers on all four sides, 
 A quick search found no game called "Dreadpin". That is not a clearance check.
 
 Your Dec 13 label notes (Pixel Dreadful Games) are read; no action taken.
+
+## Update, same night: Josh's answer
+- **No FPS angle.** Drop question 2.
+- Direction: Dreadpin as a **Castlevania-style** design (an explorable side-view castle) with bumpers "not necessarily rooted to the bottom part". This replaces my "one special room first" advice.
+- We use the genre only: original names, art and layouts.
+- Still a design note, not a build. Open: what a miss costs in a room with no bottom flippers, and whether relics give the ball new abilities.
