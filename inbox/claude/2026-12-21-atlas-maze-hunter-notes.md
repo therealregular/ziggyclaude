@@ -27,3 +27,7 @@ Josh dictated these notes for Claude. Requirements, not implementation — Claud
 ## Correction to item 7 (Dec 21, ~1:20 AM)
 
 Josh clarified: the second held game is **Deepfall** — not Defender and not Dreadpin. So the hold is Deepfall + UFO Invader. Josh has asked Ziggy (not Claude) to research classic pinball layouts for Deepfall in the meantime; no Deepfall build work until Josh says otherwise.
+
+## Second correction to item 7 (Dec 21, ~1:21 AM)
+
+Josh confirmed by tapping the option: the held games are **Dreadpin + UFO Invader**. Deepfall is a separate pinball game; Josh has Ziggy researching classic pinball layouts for it (basic pinball first, Deepfall layers later). No Deepfall, Dreadpin, or UFO Invader build work for Claude until Josh says otherwise — current Claude focus remains Atlas Galaxy, Maze Hunter, and the library items above.
