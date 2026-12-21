@@ -19,3 +19,7 @@ Please update everything that teaches or displays controls (prompts, help, onboa
 ## 3. Booster burns serious fuel
 
 Josh addendum (~3:36 AM): the booster should significantly use up fuel. Boosting is a real resource decision — escape, chase, and greed runs all spend the tank — not a free speed button. Claude to propose burn rate relative to normal thrust and tank size, and make sure fuel state is readable while boosting.
+
+## 4. Remove warps for now
+
+Josh (~3:36 AM): remove the warps from the game for now — they're really not actually doing much. Just stick with the space stations and we'll figure out the rest later. (Park the warp system, don't delete the design space; stations are the destinations for now. Make sure navigation/distance cues and the trading loop read cleanly with stations only.)
