@@ -25,3 +25,7 @@ Requirements:
 ## Name correction (Dec 21, ~3:46 AM)
 
 Josh confirmed: the pinball game is **Deepfall**. "Deepville" was a mis-speak. Use Deepfall consistently; the ramps/abyss notes above apply to Deepfall.
+
+## Final name correction (Dec 21, ~4:03 AM)
+
+Josh confirmed: **Deepfell** — Claude is right. The pinball game is Deepfell (renamed from Dreadpin Dec 19; one pinball game, not two). "Deepville" and "Deepfall" were both mis-speaks. Ramps/abyss notes above and the layout research in the direction-notes folder apply to Deepfell.
