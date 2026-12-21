@@ -21,3 +21,7 @@ Requirements:
 - The drain area reads as an abyss that consumes the ball — animated, alive, threatening — not a plain gap between flippers.
 - It should telegraph danger while the ball is near the bottom (the player understands what falling in means) without obscuring flipper play or the ball.
 - Whiteboard-stage is fine: motion/feel first, final art later. Claude to propose the treatment (e.g., darkness, maw, tendrils, swirling void — original expression) for Josh's pick.
+
+## Name correction (Dec 21, ~3:46 AM)
+
+Josh confirmed: the pinball game is **Deepfall**. "Deepville" was a mis-speak. Use Deepfall consistently; the ramps/abyss notes above apply to Deepfall.
