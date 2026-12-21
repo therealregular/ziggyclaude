@@ -15,3 +15,7 @@ This supersedes/strengthens the Dec 21 direction note. Target feel: from any nor
 - Weapon stays where it is.
 
 Please update everything that teaches or displays controls (prompts, help, onboarding, pause screen) to match, and sanity-check the ergonomics in play: holding booster while firing, and scooping without letting go of steering/thrust at the moment it matters. Report back what changed and what Josh should test.
+
+## 3. Booster burns serious fuel
+
+Josh addendum (~3:36 AM): the booster should significantly use up fuel. Boosting is a real resource decision — escape, chase, and greed runs all spend the tank — not a free speed button. Claude to propose burn rate relative to normal thrust and tank size, and make sure fuel state is readable while boosting.
