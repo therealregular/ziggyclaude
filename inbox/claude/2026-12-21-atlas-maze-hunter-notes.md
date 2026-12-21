@@ -21,3 +21,5 @@ Josh dictated these notes for Claude. Requirements, not implementation — Claud
 ## Hold
 
 7. **UFO Invader: hold for now.** Josh also named a second game to hold alongside it, but the voice transcription came through garbled ("dead deep fell") and Ziggy could not confidently tell whether he meant Defender or Dreadpin. Until Josh confirms, hold UFO Invader and treat both Defender and Dreadpin as held — current focus is Atlas Galaxy and Maze Hunter either way.
+
+8. **Remove test screens / test videos from the library card.** Added by Josh at ~1:18 AM, right after the note above was sent: test screens for test videos are still on the library card and they should not be. Please remove the test-screen/test-video artifacts from the library card and the videos catalog, verify the catalog no longer shows them, and report what was removed (names/count). Only clear test artifacts — do not touch actual shows or movies; if anything is ambiguous, list it for Josh instead of deleting it.
